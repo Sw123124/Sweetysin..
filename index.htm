@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweetysin - Modern</title>
+    <!-- Favicon and Google Fonts -->
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/j5NbdkVz/unnamed-12.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS Styles -->
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f0fdf4;
+            color: #1e4620;
+        }
+        /* Hide sections by default, show only the active one */
+        
+        .page-section {
+            display: none;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        /* Modal backdrop styles */
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .modal.modal-active {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* Floating Button Animation */
+        
+        @keyframes bounce-sm {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .animate-bounce-sm {
+            animation: bounce-sm 1s ease-in-out infinite;
+        }
+        /* Stronger Pulse for CTA */
+        
+        @keyframes strong-pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .animate-strong-pulse {
+            animation: strong-pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        /* Subtle Pulse for text */
+        
+        @keyframes pulse-subtle {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+        
+        .animate-pulse-subtle {
+            animation: pulse-subtle 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f0fdf4] text-[#1e4620] leading-relaxed transition-colors duration-300">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Header Section -->
+        <header class="text-center bg-[#9DC887] rounded-3xl overflow-hidden shadow-2xl transition-transform duration-300 transform hover:scale-[1.005]">
+            <img src="https://i.postimg.cc/VLDKsz79/366-20250906164020.png" alt="Sweetysin Header" class="w-full h-auto block rounded-t-3xl" onerror="this.onerror=null;this.src='https://placehold.co/1200x200?text=Header+Image+Not+Found';" loading="lazy">
+        </header>
+
+        <main class="flex flex-wrap lg:flex-nowrap gap-8 mt-8">
+            <!-- Main Content Panel -->
+            <div class="w-full flex-1 bg-white p-8 md:p-12 rounded-3xl shadow-xl transition-all duration-500 transform hover:shadow-2xl">
+                <!-- Home Section -->
+                <section id="home-section" class="page-section active">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-[#1e4620] pb-4 border-b-4 border-[#9DC887] mb-8">
+                        เกี่ยวกับเรา
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 p-4 bg-[#f7fcf9] rounded-xl shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-emerald-50">
+                            <span class="text-3xl">✅</span>
+                            <p class="text-lg md:text-xl font-medium">ร้าน <span class="font-bold text-[#1e4620]">Sweetysin</span></p>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-[#f7fcf9] rounded-xl shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-emerald-50">
+                            <span class="text-3xl text-yellow-500">⚡️</span>
+                            <p class="text-lg md:text-xl font-medium">ยอดขายรวมกว่า <span class="font-bold text-[#1e4620]"><span id="order-count">0</span>+ ออเดอร์</span> ⚡️</p>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-[#f7fcf9] rounded-xl shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-emerald-50">
+                            <span class="text-3xl">✨</span>
+                            <p class="text-lg md:text-xl font-medium">คำชี้แจงและข้อตกลง <span class="font-bold text-red-600">กรุณาอ่านก่อนซื้อทุกครั้งนะครับ</span> 🙏</p>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-[#f7fcf9] rounded-xl shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-emerald-50">
+                            <span class="text-3xl">🕗</span>
+                            <p class="text-lg md:text-xl font-medium">เวลาเปิดให้บริการ <span class="font-bold text-[#1e4620]">ทุกวัน 08:10 - 23:10 น.</span></p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 text-center">
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-[#1e4620] mb-6">
+                            จุดเด่นของเรา
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="feature-card bg-[#e6f4e6] p-6 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-105">
+                                <p class="text-5xl mb-4">🚀</p>
+                                <h4 class="font-bold text-xl mb-2">บริการรวดเร็ว</h4>
+                                <p class="text-sm text-gray-600">พร้อมให้บริการทุกวัน ตอบกลับไว ไม่ต้องรอนาน</p>
+                            </div>
+                            <div class="feature-card bg-[#e6f4e6] p-6 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-105">
+                                <p class="text-5xl mb-4">🔒</p>
+                                <h4 class="font-bold text-xl mb-2">ปลอดภัย 100%</h4>
+                                <p class="text-sm text-gray-600">ระบบการเติมเกมที่เชื่อถือได้ ปลอดภัยทุกการทำรายการ</p>
+                            </div>
+                            <div class="feature-card bg-[#e6f4e6] p-6 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-105">
+                                <p class="text-5xl mb-4">💰</p>
+                                <h4 class="font-bold text-xl mb-2">ราคาโดนใจ</h4>
+                                <p class="text-sm text-gray-600">เติมไวปลอดภัย 100%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 text-center">
+                        <button onclick="showSection('topup')" class="bg-[#9DC887] text-white px-8 py-4 text-xl font-semibold rounded-full shadow-lg transition-all duration-300 hover:bg-[#78A366] hover:scale-105 active:scale-95 transform motion-safe:animate-bounce animate-strong-pulse">
+                            <span class="mr-2">🎮</span> เติมเกมทันที
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Top-up Section -->
+                <section id="topup-section" class="page-section">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-[#1e4620] pb-4 border-b-4 border-[#9DC887] mb-8">
+                        เติมเกมต่างๆ
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                        <div class="card bg-gray-100 p-6 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" onclick="openImageModal('https://i.ibb.co/gLP9Qg6p/Gemini-Generated-Image-r6xncer6xncer6xn.png')">
+                            <img src="https://i.ibb.co/gLP9Qg6p/Gemini-Generated-Image-r6xncer6xncer6xn.png" alt="เติมเกม Roblox" class="w-full rounded-2xl mb-4 shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/400x400?text=Roblox';" loading="lazy">
+                            <h3 class="font-bold text-xl text-gray-800">roblox</h3>
+                        </div>
+                        <div class="card bg-gray-100 p-6 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" onclick="openImageModal('https://i.ibb.co/7dDhq15S/download.png')">
+                            <img src="https://i.ibb.co/7dDhq15S/download.png" alt="เติมเกม Free Fire" class="w-full rounded-2xl mb-4 shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/400x400?text=Free+Fire';" loading="lazy">
+                            <h3 class="font-bold text-xl text-gray-800">free fire</h3>
+                        </div>
+                        <div class="card bg-gray-100 p-6 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" onclick="openImageModal('https://i.ibb.co/0p5hWyPc/Kamaboko-56.png')">
+                            <img src="https://i.ibb.co/0p5hWyPc/Kamaboko-56.png" alt="เติมเกม ROV" class="w-full rounded-2xl mb-4 shadow-md" onerror="this.onerror=null;this.src='https://placehold.co/400x400?text=ROV';" loading="lazy">
+                            <h3 class="font-bold text-xl text-gray-800">rov</h3>
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <button class="bg-green-500 text-white px-8 py-4 text-xl font-semibold rounded-full shadow-lg transition-all duration-300 hover:bg-green-600 hover:scale-105 active:scale-95 transform motion-safe:animate-bounce animate-strong-pulse" onclick="openModal('buyModal')">
+                             <span class="mr-2">🛍️</span> ซื้อเลย
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Promotion Section -->
+                <section id="promo-section" class="page-section">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-[#1e4620] pb-4 border-b-4 border-[#9DC887] mb-8">
+                        โปรโมชั่น
+                    </h2>
+                    <div class="text-center mt-16">
+                        <p class="text-3xl md:text-4xl font-bold text-gray-700">
+                            โปรโมชั่นจะมีทุกๆ เทศกาล หรือ วันเกิดเจ้าของร้าน
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Review Section -->
+                <section id="review-section" class="page-section">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-[#1e4620] pb-4 border-b-4 border-[#9DC887] mb-8">
+                        รีวิวจากลูกค้าของเรา
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Review Card 1 with link -->
+                        <a href="https://www.facebook.com/photo?fbid=122233893518010664&set=a.122114434880010664" target="_blank" class="block cursor-pointer">
+                            <div class="bg-[#9DC887] p-12 rounded-2xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:scale-105">
+                                <h3 class="font-bold text-3xl text-white">รีวิวที่ 1</h3>
+                            </div>
+                        </a>
+                        <!-- Review Card 2 with link -->
+                        <a href="https://www.facebook.com/share/v/1GPv7ZSZus/" target="_blank" class="block cursor-pointer">
+                            <div class="bg-[#9DC887] p-12 rounded-2xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:scale-105">
+                                <h3 class="font-bold text-3xl text-white">รีวิวที่ 2</h3>
+                            </div>
+                        </a>
+                        <!-- Review Card 3 with link -->
+                        <a href="https://www.facebook.com/share/14K6EaQEWQi/" target="_blank" class="block cursor-pointer">
+                            <div class="bg-[#9DC887] p-12 rounded-2xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:scale-105">
+                                <h3 class="font-bold text-3xl text-white">รีวิวที่ 3</h3>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="mt-8 text-center text-gray-500 text-sm">
+                        <p>หมายเหตุ: เครดิตต่างๆ</p>
+                        <p class="mt-2">รีวิวจะเปิดในแท็บใหม่เมื่อคลิก</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-white text-center py-8 mt-16 rounded-t-3xl shadow-inner border-t-4 border-[#9DC887]">
+        <div class="flex flex-wrap justify-center gap-4 mb-6 px-4">
+            <button onclick="showSection('home')" class="bg-[#9DC887] text-white px-6 py-3 text-lg font-medium rounded-full shadow-lg transition-all duration-300 hover:bg-[#78A366] transform hover:scale-105">หน้าหลัก</button>
+            <button onclick="showSection('topup')" class="bg-[#9DC887] text-white px-6 py-3 text-lg font-medium rounded-full shadow-lg transition-all duration-300 hover:bg-[#78A366] transform hover:scale-105">เติมเกมต่างๆ</button>
+            <button onclick="showSection('promo')" class="bg-[#9DC887] text-white px-6 py-3 text-lg font-medium rounded-full shadow-lg transition-all duration-300 hover:bg-[#78A366] transform hover:scale-105">โปรโมชั่น</button>
+            <button onclick="showSection('review')" class="bg-[#9DC887] text-white px-6 py-3 text-lg font-medium rounded-full shadow-lg transition-all duration-300 hover:bg-[#78A366] transform hover:scale-105">รีวิวของร้าน</button>
+            <button onclick="openModal('reportModal')" class="bg-red-500 text-white px-6 py-3 text-lg font-medium rounded-full shadow-lg transition-all duration-300 hover:bg-red-600 transform hover:scale-105">แจ้งปัญหา</button>
+        </div>
+        <p class="text-sm text-gray-500">&copy; Sweetysin | สร้างขึ้นเมื่อ 6 กันยายน 2025 | อัปเดตล่าสุด 6 กันยายน 2025</p>
+    </footer>
+
+    <!-- The Buy Modal -->
+    <div id="buyModal" class="modal">
+        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-2xl w-full max-w-sm text-center">
+            <button class="absolute top-4 right-4 text-gray-400 text-3xl hover:text-gray-600 transition-colors" onclick="closeModal('buyModal')">&times;</button>
+            <h2 class="text-3xl font-extrabold text-[#1e4620] mb-6">ช่องทางการติดต่อ</h2>
+            <div class="space-y-4">
+                <div class="bg-[#f9f9f9] p-4 rounded-xl shadow-inner">
+                    <p class="font-bold text-lg text-gray-700">สแกน QR Code เพื่อติดต่อ Line</p>
+                    <img src="https://i.postimg.cc/VLm7dHQz/line-oa-chat-680907-181150-group-0.png" alt="LINE QR Code" class="w-3/5 mx-auto rounded-lg mt-4 border-2 border-gray-200" onerror="this.onerror=null;this.src='https://placehold.co/300x300?text=LINE+QR';" loading="lazy">
+                </div>
+                <div class="text-left text-sm text-gray-500 border-t pt-4 mt-4">
+                    <p class="font-semibold">หมายเหตุ:</p>
+                    <p class="mt-1">การติดต่อผ่าน <span class="font-bold text-green-600">Line</span> จะตอบกลับเร็วมาก</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Report Modal -->
+    <div id="reportModal" class="modal">
+        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-2xl w-full max-w-sm text-center">
+            <button class="absolute top-4 right-4 text-gray-400 text-3xl hover:text-gray-600 transition-colors" onclick="closeModal('reportModal')">&times;</button>
+            <h2 class="text-3xl font-extrabold text-[#1e4620] mb-6">แจ้งปัญหา</h2>
+            <div class="space-y-4">
+                <a href="https://www.facebook.com/supakon.waisungnoen" target="_blank" class="block bg-blue-600 text-white py-4 text-xl font-bold rounded-xl transition-all duration-300 hover:bg-blue-700 shadow-lg">
+                    <!-- Added a small instruction to clarify that the link will open in a new tab -->
+                    ติดต่อ Facebook <span class="text-sm font-normal">(คลิกเพื่อเปิดในแท็บใหม่)</span>
+                </a>
+                <div class="bg-[#f9f9f9] p-4 rounded-xl shadow-inner mt-4">
+                    <p class="font-bold text-lg text-gray-700">หรือสแกน QR Code เพื่อติดต่อ Line</p>
+                    <img src="https://i.postimg.cc/VLm7dHQz/line-oa-chat-680907-181150-group-0.png" alt="LINE QR Code" class="w-3/5 mx-auto rounded-lg mt-4 border-2 border-gray-200" onerror="this.onerror=null;this.src='https://placehold.co/300x300?text=LINE+QR';" loading="lazy">
+                </div>
+            </div>
+            <div class="text-left text-sm text-gray-500 border-t pt-4 mt-6">
+                <p>กรุณาแจ้งรายละเอียดปัญหาและรหัสคำสั่งซื้อ (ถ้ามี) เพื่อการแก้ไขที่รวดเร็ว</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Modal for Image Viewing -->
+    <div id="imageModal" class="modal">
+        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-2xl w-full p-4 md:p-6 text-center">
+            <button class="absolute top-2 right-4 text-white text-5xl hover:text-gray-300 transition-colors" onclick="closeModal('imageModal')">&times;</button>
+            <img id="modalImage" src="" alt="Zoomed Image" class="w-full h-auto rounded-2xl shadow-lg transition-transform duration-300 transform">
+        </div>
+    </div>
+
+    <!-- Floating Contact Button -->
+    <button onclick="openModal('buyModal')" class="fixed bottom-8 right-8 bg-green-500 text-white p-4 rounded-full shadow-xl z-20 transition-all duration-300 hover:bg-green-600 hover:scale-110 active:scale-95 animate-bounce-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+        </svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.page-section');
+            const modals = document.querySelectorAll('.modal');
+            const orderCountElement = document.getElementById('order-count');
+            const targetCount = 200;
+            const duration = 2000; // 2 seconds
+
+            // Function to show a specific section and hide others
+            window.showSection = (sectionId) => {
+                // Ensure the target section ID exists
+                const targetSection = document.getElementById(sectionId + '-section');
+                if (targetSection) {
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    targetSection.classList.add('active');
+                } else {
+                    console.error('Section not found:', sectionId);
+                }
+            };
+
+            // Function to open a modal by its ID
+            window.openModal = (modalId) => {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add('modal-active');
+                }
+            };
+
+            // Function to close a modal by its ID
+            window.closeModal = (modalId) => {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('modal-active');
+                }
+                // Optional: Clear image source when modal closes
+                if (modalId === 'imageModal') {
+                    document.getElementById('modalImage').src = '';
+                }
+            };
+
+            // Function to open the image modal with a specific image source
+            window.openImageModal = (imageSrc) => {
+                const modalImage = document.getElementById('modalImage');
+                if (modalImage) {
+                    modalImage.src = imageSrc;
+                }
+                openModal('imageModal');
+            };
+
+            // Event listener to close modals when clicking outside the modal content
+            window.onclick = function(event) {
+                modals.forEach(modal => {
+                    if (event.target === modal) {
+                        closeModal(modal.id);
+                    }
+                });
+            };
+
+            // Function to animate the order count
+            const animateCount = (start, end, element, duration) => {
+                // Check if the element exists to prevent errors
+                if (!element) return;
+
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    element.innerHTML = Math.floor(progress * (end - start) + start);
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+
+            // Start the count animation when the page loads
+            animateCount(0, targetCount, orderCountElement, duration);
+
+            // Set the initial active section to 'home'
+            showSection('home');
+        });
+    </script>
+</body>
+
+</html>
